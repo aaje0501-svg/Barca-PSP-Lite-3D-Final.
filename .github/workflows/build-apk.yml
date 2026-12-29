@@ -24,7 +24,17 @@ jobs:
         run: |
           unzip -q "barca-psp-emulator-pro (7).zip" -d extracted
           find extracted -type f -name gradlew
-
+      - name: Create Debug Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore extracted/debug.keystore \
+            -alias androiddebugkey \
+            -storepass android \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
       - name: Build APK
         run: |
           GRADLEW=$(find extracted -type f -name gradlew | head -n 1)
